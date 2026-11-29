@@ -9,6 +9,7 @@ import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { LocalityJsonLd } from "@/components/seo/json-ld";
 import { getMicroArea, microAreas } from "@/data/micro-areas";
 import { getLocationBySlug } from "@/lib/queries";
+import { profileUrl } from "@/lib/google-maps";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
 
@@ -27,7 +28,7 @@ export async function generateMetadata(
   if (!area) return { title: "Area not found" };
 
   return pageMetadata({
-    title: `Property in ${area.fullName}`,
+    title: area.metaTitle ?? `Property in ${area.fullName}`,
     description: area.intro[0],
     path: `/locations/${slug}/${area.slug}`,
     noindex: area.draft,
@@ -52,7 +53,11 @@ export default async function MicroAreaPage(
       <PageHeader
         eyebrow={`${parent.name} · Neighbourhood guide`}
         title={area.h1}
-        description={`Buying, selling, renting or leasing in ${area.name}? Here is what the market looks like right now.`}
+        description={
+          area.priceBands
+            ? `Buying, selling, renting or leasing in ${area.name}? Here is what the market looks like right now.`
+            : `Buying, selling, renting or leasing in ${area.name}? Here is what to know before you start.`
+        }
         breadcrumbs={[
           { name: "Locations", href: "/locations" },
           { name: parent.name, href: `/locations/${parent.slug}` },
@@ -171,6 +176,28 @@ export default async function MicroAreaPage(
                 <p className="mt-3 text-sm text-muted-foreground">
                   Ask us for current options in any of these.
                 </p>
+              </section>
+            )}
+
+            {area.showOffice && (
+              <section className="mt-12">
+                <h2 className="text-2xl text-brand-indigo-900">
+                  Where is our office in {area.name}?
+                </h2>
+                <p className="mt-4 text-pretty leading-relaxed text-foreground/80">
+                  {siteConfig.contact.address.full}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {siteConfig.contact.hours}
+                </p>
+                <a
+                  href={profileUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  Open in Google Maps
+                </a>
               </section>
             )}
 

@@ -44,19 +44,19 @@ export const siteConfig = {
   ).replace(/\/+$/, ""),
 
   contact: {
-    phone: "+91 99871 17947",
-    phoneHref: "+919987117947",
+    phone: "+91 93217 45351",
+    phoneHref: "+919321745351",
     whatsapp: "919987117947",
     email: "dreamproperties147@gmail.com",
     address: {
       street:
-        "Shop No. 6, B Wing, Thakkar Apartment, Ashokvan, Near Universal High School, Shiv Vallabh Road",
+        "Shop No. 6, B Wing, Thakkar Apartment, Ashokvan, Near Universal High School, Sant Gadge Maharaj Marg (Shiv Vallabh Road)",
       locality: "Borivali East",
       region: "Maharashtra",
       city: "Mumbai",
       country: "IN",
       postalCode: "400066",
-      full: "Shop No. 6, B Wing, Thakkar Apartment, Ashokvan, Near Universal High School, Shiv Vallabh Road, Borivali East, Mumbai, Maharashtra 400066",
+      full: "Shop No. 6, B Wing, Thakkar Apartment, Ashokvan, Near Universal High School, Sant Gadge Maharaj Marg (Shiv Vallabh Road), Borivali East, Mumbai, Maharashtra 400066",
     },
     geo: { lat: 19.2409686, lng: 72.8667789 },
     hours: "Open all days, 9:00 AM – 10:00 PM",
@@ -77,7 +77,7 @@ export const siteConfig = {
    */
   google: {
     rating: 4.8,
-    reviewCount: 40,
+    reviewCount: 43,
     profileUrl: "https://share.google/zCtJJkIpltB7TBwlZ",
     reviewUrl: "https://g.page/r/CXfVb9UYAmh2EAE/review",
     placeId: "ChIJg8DRKQux5zsRd9Vv1RgCaHY",

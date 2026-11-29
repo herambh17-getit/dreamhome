@@ -42,9 +42,14 @@ export const locationGuides: Record<string, LocationGuide> = {
             note: "Closest to Sanjay Gandhi National Park, with Rashtriya Udyan Metro station nearby.",
           },
           {
-            name: "Shantivan & Ashok Van",
+            name: "Shantivan",
             note: "Quieter lanes off Shiv Vallabh Road, close to Universal High School and the National Park.",
             href: "/locations/borivali/shantivan",
+          },
+          {
+            name: "Ashokvan",
+            note: "Next to Shantivan, off Shiv Vallabh Road. Our office is here.",
+            href: "/locations/borivali/ashokvan",
           },
           {
             name: "Devipada & Magathane",

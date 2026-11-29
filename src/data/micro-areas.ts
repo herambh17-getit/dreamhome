@@ -39,6 +39,10 @@ export interface MicroArea {
   /** Real buildings the business deals in. Omit until confirmed. */
   buildings?: string[];
   cta: string;
+  /** Search title, when it should differ from "Property in <area>". */
+  metaTitle?: string;
+  /** Show the office address block, for the neighbourhood the office is in. */
+  showOffice?: boolean;
   /**
    * A draft is built but kept off the public site: noindex, left out of the
    * sitemap and llms.txt. Remove the flag once the area has the business's own
@@ -124,7 +128,9 @@ export const microAreas: MicroArea[] = [
     parent: "borivali",
     name: "Ashokvan",
     fullName: "Ashokvan, Borivali East",
-    h1: "Property in Ashokvan, Borivali East — Buy, Rent, Lease",
+    h1: "Real Estate Agent in Ashokvan, Borivali East",
+    metaTitle: "Real Estate Agent in Ashokvan, Borivali East",
+    showOffice: true,
     intro: [
       "Ashokvan sits off Shiv Vallabh Road in Borivali East, in the quieter lanes close to Universal High School and Sanjay Gandhi National Park, next to Shantivan. It is also where our office is.",
       `Dream Home Properties is based in Ashokvan and has worked in Borivali East since ${siteConfig.founded}. Tell us your budget, the size of home you need and when you want to move, and we will tell you honestly which Ashokvan buildings are worth seeing and which are not.`,
@@ -136,7 +142,6 @@ export const microAreas: MicroArea[] = [
       "Our office is here, so you can visit us without a long trip",
     ],
     cta: "Tell us your budget, preferred size and move-in date, and we'll come back with honest options in Ashokvan.",
-    draft: true,
   },
   {
     slug: "oberoi-sky-city",
