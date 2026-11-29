@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { Prose } from "@/components/prose";
 import { siteConfig } from "@/lib/site-config";
+import { GA_ID } from "@/lib/analytics";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -19,7 +20,11 @@ export const metadata = pageMetadata({
  * business should have it reviewed against the DPDP Act 2023 and its own
  * data practices before relying on it.
  */
-const UPDATED = "26 July 2026";
+const UPDATED = GA_ID ? "29 November 2026" : "26 July 2026";
+
+const analytics = GA_ID
+  ? "We use Google Analytics only if you accept it. It sets cookies and tells us which pages are visited and when someone taps call, WhatsApp or email, or sends an enquiry. We do not send it your name, number or message, and its advertising features are switched off. If you decline, no analytics cookies are set. To change your choice, clear this site's data in your browser."
+  : "This site aims to work without unnecessary tracking. If aggregate analytics are used to understand which pages are useful, they are configured to respect your privacy, and any non-essential cookies are only set with your consent.";
 
 const content = `We keep this simple, because our whole business is built on trust. This policy explains what we collect when you contact ${siteConfig.name}, why, and what we will never do.
 
@@ -43,7 +48,7 @@ That is the entire list. We contact you about your enquiry — not with unrelate
 
 ## Cookies and analytics
 
-This site aims to work without unnecessary tracking. If aggregate analytics are used to understand which pages are useful, they are configured to respect your privacy, and any non-essential cookies are only set with your consent.
+${analytics}
 
 ## Third-party services
 

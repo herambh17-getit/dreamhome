@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { ListingIntent } from "@/lib/types";
 
@@ -80,7 +81,7 @@ export function EnquiryForm({
     fd.append("source", source);
     fd.append("page", pathname);
     if (propertyId) fd.append("propertyId", propertyId);
-    fd.append("_subject", `New enquiry from ${source} — dreamhomeproperties.in`);
+    fd.append("_subject", `New enquiry from ${source} — dreamhomeproperties.co`);
 
     startTransition(async () => {
       try {
@@ -91,6 +92,7 @@ export function EnquiryForm({
         });
 
         if (res.ok) {
+          track("generate_lead", { form_source: source, page_path: pathname });
           setErrors({});
           setDone(true);
           form.reset();

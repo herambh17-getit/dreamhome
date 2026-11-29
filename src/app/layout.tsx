@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { OrganizationJsonLd } from "@/components/seo/json-ld";
+import { Analytics } from "@/components/analytics";
 import { siteConfig, seoKeywords } from "@/lib/site-config";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
@@ -105,6 +106,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <WhatsAppFab />
+        <Analytics />
         <Toaster position="top-center" richColors />
         <OrganizationJsonLd />
       </body>
