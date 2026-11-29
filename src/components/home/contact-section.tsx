@@ -42,6 +42,12 @@ export function ContactSection() {
               >
                 {contact.phone}
               </a>
+              <a
+                href={`tel:${contact.secondaryPhoneHref}`}
+                className="block font-semibold text-brand-indigo-900 transition-colors hover:text-primary"
+              >
+                {contact.secondaryPhone}
+              </a>
             </ContactRow>
 
             <ContactRow icon={Mail} label="Email">

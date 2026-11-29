@@ -70,6 +70,13 @@ export function SiteFooter() {
                 {siteConfig.contact.phone}
               </a>
               <a
+                href={`tel:${siteConfig.contact.secondaryPhoneHref}`}
+                className="flex items-center gap-3 text-brand-indigo-200 transition-colors hover:text-white"
+              >
+                <Phone className="size-4 shrink-0 text-brand-gold" aria-hidden />
+                {siteConfig.contact.secondaryPhone}
+              </a>
+              <a
                 href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-3 text-brand-indigo-200 transition-colors hover:text-white"
               >

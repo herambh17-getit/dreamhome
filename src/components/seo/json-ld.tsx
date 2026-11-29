@@ -37,6 +37,11 @@ export function OrganizationJsonLd() {
         description: siteConfig.description,
         url: siteConfig.url,
         telephone: contact.phone,
+        contactPoint: [contact.phone, contact.secondaryPhone].map((phone) => ({
+          "@type": "ContactPoint",
+          telephone: phone,
+          contactType: "customer service",
+        })),
         email: contact.email,
         slogan: siteConfig.tagline,
         foundingDate: String(siteConfig.founded),

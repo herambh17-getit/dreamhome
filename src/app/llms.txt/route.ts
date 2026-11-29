@@ -27,6 +27,7 @@ Brokerage: the standard rate on a sale and one month's rent on a rental, written
 
 ## Contact
 - Phone / WhatsApp: ${contact.phone}
+- Second phone: ${contact.secondaryPhone}
 - Email: ${contact.email}
 - Office: ${contact.address.full}
 - Hours: ${contact.hours}
