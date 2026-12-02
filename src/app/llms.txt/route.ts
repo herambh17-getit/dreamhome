@@ -26,8 +26,9 @@ ${siteConfig.name} is a ${siteConfig.businessType.toLowerCase()} based in ${cont
 Brokerage: the standard rate on a sale and one month's rent on a rental, written into the agreement before any token is paid.
 
 ## Contact
-- Phone / WhatsApp: ${contact.phone}
+- Phone: ${contact.phone}
 - Second phone: ${contact.secondaryPhone}
+- WhatsApp: +${contact.whatsapp}
 - Email: ${contact.email}
 - Office: ${contact.address.full}
 - Hours: ${contact.hours}

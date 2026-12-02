@@ -44,12 +44,12 @@ export const siteConfig = {
   ).replace(/\/+$/, ""),
 
   contact: {
-    phone: "+91 93217 45351",
-    phoneHref: "+919321745351",
+    phone: "+91 99871 17947",
+    phoneHref: "+919987117947",
     whatsapp: "919321745351",
     /** Second line, shown beside the main number. */
-    secondaryPhone: "+91 99871 17947",
-    secondaryPhoneHref: "+919987117947",
+    secondaryPhone: "+91 93217 45351",
+    secondaryPhoneHref: "+919321745351",
     email: "dreamproperties147@gmail.com",
     address: {
       street:
