@@ -39,6 +39,8 @@ export interface MicroArea {
   /** Real buildings the business deals in. Omit until confirmed. */
   buildings?: string[];
   cta: string;
+  /** Other spellings people search for, e.g. "Shanti Van". */
+  aka?: string[];
   /** Search title, when it should differ from "Property in <area>". */
   metaTitle?: string;
   /** Show the office address block, for the neighbourhood the office is in. */
@@ -57,6 +59,7 @@ export const microAreas: MicroArea[] = [
     parent: "borivali",
     name: "Shantivan",
     fullName: "Shantivan, Borivali East",
+    aka: ["Shanti Van"],
     h1: "Property in Shantivan, Borivali East — Buy, Rent, Lease",
     intro: [
       "Shantivan sits off Shiv Vallabh Road in Borivali East, between Ashok Van and the Devipada belt. It's a quieter pocket than the main-road buildings, with older 4-storey societies around Shri Krishna Nagar and newer towers along the arterial lanes. Most inventory here is 1 and 2 BHK, with 3 BHKs available in the taller projects. Families pick Shantivan for the walk to Universal High School, proximity to the National Park, and a 5-minute auto to the Western Express Highway for anyone commuting south.",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Building2, CheckCircle2, Phone } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
@@ -43,6 +44,10 @@ export default async function MicroAreaPage(
   const parent = await getLocationBySlug(slug);
   if (!area || !parent) notFound();
 
+  const neighbours = microAreas.filter(
+    (a) => !a.draft && a.parent === slug && a.slug !== area.slug,
+  );
+
   return (
     <>
       <LocalityJsonLd
@@ -83,6 +88,12 @@ export default async function MicroAreaPage(
                 </p>
               ))}
             </section>
+
+            {area.aka && area.aka.length > 0 && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Also written as {area.aka.join(", ")}.
+              </p>
+            )}
 
             {/* 2. Price bands — the business's own figures, always dated. */}
             {area.priceBands && (
@@ -198,6 +209,26 @@ export default async function MicroAreaPage(
                 >
                   Open in Google Maps
                 </a>
+              </section>
+            )}
+
+            {neighbours.length > 0 && (
+              <section className="mt-12">
+                <h2 className="text-2xl text-brand-indigo-900">
+                  Which nearby neighbourhoods do we cover?
+                </h2>
+                <ul className="mt-4 space-y-2">
+                  {neighbours.map((n) => (
+                    <li key={n.slug}>
+                      <Link
+                        href={`/locations/${n.parent}/${n.slug}`}
+                        className="font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {n.h1}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 
