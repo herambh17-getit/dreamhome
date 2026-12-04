@@ -23,6 +23,7 @@ export const GOOGLE_ADS_ID = id(
 export const GOOGLE_ADS_LEAD_LABEL = id(
   process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL,
   /^[A-Za-z0-9_-]{4,}$/,
+  "MYJICOTUgsUdEMPUtKtF",
 );
 
 /** Whether any tag is configured, so the cookie choice is worth asking. */
