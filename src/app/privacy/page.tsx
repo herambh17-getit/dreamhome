@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/page-header";
 import { Section } from "@/components/section";
 import { Prose } from "@/components/prose";
 import { siteConfig } from "@/lib/site-config";
-import { GA_ID } from "@/lib/analytics";
+import { AD_TAGS_ENABLED, GA_ID } from "@/lib/analytics";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -20,17 +20,25 @@ export const metadata = pageMetadata({
  * business should have it reviewed against the DPDP Act 2023 and its own
  * data practices before relying on it.
  */
-const UPDATED = GA_ID ? "29 November 2026" : "26 July 2026";
+const UPDATED = "4 December 2026";
 
 const analytics = GA_ID
   ? "We use Google Analytics only if you accept it. It sets cookies and tells us which pages are visited and when someone taps call, WhatsApp or email, or sends an enquiry. We do not send it your name, number or message, and its advertising features are switched off. If you decline, no analytics cookies are set. To change your choice, clear this site's data in your browser."
   : "This site aims to work without unnecessary tracking. If aggregate analytics are used to understand which pages are useful, they are configured to respect your privacy, and any non-essential cookies are only set with your consent.";
 
+const adTags = AD_TAGS_ENABLED
+  ? "\n\nIf you accept cookies, we also use the Meta Pixel and Google Ads tags. They tell Meta and Google that someone visited our site, tapped call or WhatsApp, or sent an enquiry, so we can measure our ads and show them to people who have visited. We do not send them your name, number or message. If you decline, these tags are not loaded."
+  : "";
+
+const neverTrack = AD_TAGS_ENABLED
+  ? "- We do **not** share your name, number or messages with advertising platforms."
+  : "- We do **not** run advertising trackers that profile you across other websites.";
+
 const content = `We keep this simple, because our whole business is built on trust. This policy explains what we collect when you contact ${siteConfig.name}, why, and what we will never do.
 
 ## What we collect
 
-We only collect what you choose to give us. When you submit an enquiry form, call, or message us on WhatsApp, that typically means your **name, phone number, email address, and whatever you tell us about what you are looking for**. We do not ask for, or want, financial account numbers, passwords or identity-document numbers through this website.
+We only collect what you choose to give us. When you submit an enquiry form, call, or message us on WhatsApp, that typically means your **name, phone number, email address, and whatever you tell us about what you are looking for**. If you ask us for a price or rent estimate for a flat you own, we also collect what you tell us about it, such as the building, tower, flat number, size, whether you want to sell or rent and when, and which advertisement or link brought you to us. We do not ask for, or want, financial account numbers, passwords or identity-document numbers through this website.
 
 ## How we use it
 
@@ -44,11 +52,11 @@ That is the entire list. We contact you about your enquiry — not with unrelate
 
 - We do **not** sell, rent or trade your personal information to anyone.
 - We do **not** pass your details to a developer, bank or third party without telling you and having a reason connected to your request.
-- We do **not** run advertising trackers that profile you across other websites.
+${neverTrack}
 
 ## Cookies and analytics
 
-${analytics}
+${analytics}${adTags}
 
 ## Third-party services
 

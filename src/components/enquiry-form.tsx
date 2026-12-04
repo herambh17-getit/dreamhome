@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import type { ListingIntent } from "@/lib/types";
 
 /** Formspree endpoint — receives every enquiry and emails it to the business. */
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzpeap";
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzpeap";
 
 interface EnquiryFormProps {
   /** Identifies which form produced the lead, for CRM routing. */

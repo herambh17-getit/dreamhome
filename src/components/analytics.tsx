@@ -2,9 +2,16 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { GA_ID, track } from "@/lib/analytics";
+import {
+  GA_ID,
+  GOOGLE_ADS_ID,
+  META_PIXEL_ID,
+  TRACKING_ENABLED,
+  track,
+} from "@/lib/analytics";
 
 const KEY = "dhp-analytics-consent";
 type Choice = "granted" | "denied";
@@ -45,6 +52,31 @@ function contactEvent(href: string) {
   return null;
 }
 
+/** Meta's standard loader, run only after consent. */
+function loadMetaPixel(pixelId: string) {
+  if (window.fbq) return;
+  const queue: unknown[] = [];
+  const fbq = function (...args: unknown[]) {
+    const self = fbq as unknown as { callMethod?: (...a: unknown[]) => void };
+    if (self.callMethod) self.callMethod(...args);
+    else queue.push(args);
+  } as ((...args: unknown[]) => void) & Record<string, unknown>;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.queue = queue;
+  window.fbq = fbq;
+  (window as unknown as { _fbq?: unknown })._fbq = fbq;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(script);
+
+  fbq("init", pixelId);
+  fbq("track", "PageView");
+}
+
 export function Analytics() {
   const consent = useSyncExternalStore(
     subscribe,
@@ -52,23 +84,32 @@ export function Analytics() {
     () => "server" as const,
   );
   const granted = consent === "granted";
+  const pathname = usePathname();
+  const lastPath = useRef<string | null>(null);
+  const gtagId = GA_ID ?? GOOGLE_ADS_ID;
 
   useEffect(() => {
-    if (!GA_ID || !granted) return;
+    if (!TRACKING_ENABLED || !granted) return;
 
-    window.dataLayer = window.dataLayer || [];
-    if (!window.gtag) {
-      // gtag.js expects the `arguments` object itself, not an array.
-      window.gtag = function gtag() {
-        // eslint-disable-next-line prefer-rest-params
-        window.dataLayer!.push(arguments);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", GA_ID, {
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-      });
+    if (gtagId) {
+      window.dataLayer = window.dataLayer || [];
+      if (!window.gtag) {
+        // gtag.js expects the `arguments` object itself, not an array.
+        window.gtag = function gtag() {
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer!.push(arguments);
+        };
+        window.gtag("js", new Date());
+        if (GA_ID) {
+          window.gtag("config", GA_ID, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+        }
+        if (GOOGLE_ADS_ID) window.gtag("config", GOOGLE_ADS_ID);
+      }
     }
+    if (META_PIXEL_ID) loadMetaPixel(META_PIXEL_ID);
 
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a[href]");
@@ -85,15 +126,27 @@ export function Analytics() {
 
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [granted]);
+  }, [granted, gtagId]);
 
-  if (!GA_ID) return null;
+  // Meta needs a PageView on each in-app navigation; the first is sent on load.
+  useEffect(() => {
+    if (!granted || !window.fbq) {
+      lastPath.current = pathname;
+      return;
+    }
+    if (lastPath.current !== null && lastPath.current !== pathname) {
+      window.fbq("track", "PageView");
+    }
+    lastPath.current = pathname;
+  }, [pathname, granted]);
+
+  if (!TRACKING_ENABLED) return null;
 
   return (
     <>
-      {granted && (
+      {granted && gtagId && (
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${gtagId}`}
           strategy="afterInteractive"
         />
       )}
@@ -105,8 +158,9 @@ export function Analytics() {
           className="fixed bottom-24 left-4 right-4 z-50 rounded-2xl border border-border bg-card p-5 shadow-xl sm:bottom-4 sm:right-auto sm:max-w-sm"
         >
           <p className="text-sm leading-relaxed text-foreground/85">
-            May we use Google Analytics cookies to see which pages help and how
-            people contact us? No advertising tracking.{" "}
+            May we use cookies from Google and Meta to measure visits and
+            enquiries, and to show our ads to people who have visited this
+            site?{" "}
             <Link href="/privacy" className="underline underline-offset-4">
               Privacy policy
             </Link>
