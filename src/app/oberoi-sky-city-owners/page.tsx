@@ -318,8 +318,9 @@ export default function OberoiSkyCityOwnersPage() {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <ServiceCard
-              img={`${IMG}/towers-sky.jpg`}
-              alt="Oberoi Sky City towers against a clear sky"
+              img={`${IMG}/towers-trees.jpg`}
+              alt="Oberoi Sky City towers framed by trees and blue sky"
+              imgClassName="object-[center_35%]"
               label="If you are selling"
               points={SELL_POINTS}
               cta="Get my price estimate"
