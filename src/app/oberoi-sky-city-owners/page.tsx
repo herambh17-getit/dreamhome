@@ -19,7 +19,6 @@ import {
 import { OwnerFunnel, OwnerFunnelFromUrl } from "@/components/owner-lead-form";
 import { OwnerMobileBar, ScrollToFormButton } from "@/components/owner-page-cta";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
-import { TESTIMONIALS } from "@/data/testimonials";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -77,6 +76,26 @@ const STEPS = [
   {
     title: "We find the right buyer or tenant",
     body: "Marketing, screened enquiries, viewings and paperwork, through to completion.",
+  },
+];
+
+/** Real Google reviews of the business, quoted word for word. */
+const GOOGLE_REVIEWS = [
+  {
+    id: "g-sunita",
+    name: "Sunita Krishnan",
+    rating: 5,
+    quote:
+      "He is a good person , cooperative n gives good guidance. We can recommend to others too",
+    context: "Google review · 14 Apr 2025",
+  },
+  {
+    id: "g-rajesh",
+    name: "Rajesh Narkar",
+    rating: 5,
+    quote:
+      "Very cooperative, understanding, refer to genuine and known family, clears the terms and conditions to both the parties. Nice experience. Keep it up.",
+    context: "Google review · 12 Dec 2024",
   },
 ];
 
@@ -162,7 +181,7 @@ const FAQS = [
 
 export default function OberoiSkyCityOwnersPage() {
   const { google, rera, contact, founded } = siteConfig;
-  const quotes = TESTIMONIALS.filter((t) => ["t-004", "t-001"].includes(t.id));
+  const quotes = GOOGLE_REVIEWS;
 
   return (
     <>
