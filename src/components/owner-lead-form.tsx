@@ -21,7 +21,8 @@ const INTENTS: { value: Intent; label: string; hint: string; icon: typeof Home }
   { value: "rent", label: "Rent it out", hint: "Get a rent estimate", icon: KeyRound },
   { value: "value", label: "Just checking the value", hint: "No plans yet", icon: Search },
 ];
-const CONFIGS = ["2 BHK", "3 BHK", "4 BHK", "Other"];
+// Oberoi Sky City starts at 3 BHK.
+const CONFIGS = ["3 BHK", "4 BHK", "Other"];
 const TIMELINES = ["Immediately", "1–3 months", "3–6 months", "Just exploring"];
 const STEPS = ["Your plan", "Your flat", "Your details"];
 

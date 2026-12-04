@@ -21,6 +21,7 @@ import { OwnerMobileBar, ScrollToFormButton } from "@/components/owner-page-cta"
 import { TESTIMONIALS } from "@/data/testimonials";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 /**
  * Landing page for paid ads aimed at owners in Oberoi Sky City. Kept out of
@@ -112,7 +113,7 @@ export default function OberoiSkyCityOwnersPage() {
       {/* ---------- Hero ---------- */}
       <header className="relative isolate overflow-hidden bg-brand-indigo-950 pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
         <Image
-          src={`${IMG}/towers.jpg`}
+          src={`${IMG}/towers-driveway.jpg`}
           alt="Oberoi Sky City towers, Borivali East"
           fill
           priority
@@ -179,7 +180,7 @@ export default function OberoiSkyCityOwnersPage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="size-4 text-brand-gold" aria-hidden />
-                MahaRERA {rera.agentNumber}
+                Trusted real estate broker / consultant
               </span>
             </div>
           </div>
@@ -191,7 +192,7 @@ export default function OberoiSkyCityOwnersPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl lg:order-2">
             <Image
-              src={`${IMG}/view-garden.jpg`}
+              src={`${IMG}/garden-view.jpg`}
               alt="View over the Oberoi Sky City gardens and the metro line"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -245,15 +246,16 @@ export default function OberoiSkyCityOwnersPage() {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <ServiceCard
-              img={`${IMG}/view-road.jpg`}
-              alt="View from a high floor towards the hills"
+              img={`${IMG}/towers-sky.jpg`}
+              alt="Oberoi Sky City towers against a clear sky"
               label="If you are selling"
               points={SELL_POINTS}
               cta="Get my price estimate"
             />
             <ServiceCard
-              img={`${IMG}/plaza.jpg`}
-              alt="Oberoi Sky City plaza at dusk"
+              img={`${IMG}/plaza-lights.jpg`}
+              alt="Lit plaza between the Oberoi Sky City towers"
+              imgClassName="object-[center_75%]"
               label="If you are renting out"
               points={RENT_POINTS}
               cta="Get my rent estimate"
@@ -310,7 +312,7 @@ export default function OberoiSkyCityOwnersPage() {
               <ul className="mt-6 space-y-2 text-sm text-white/80">
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="size-4 text-brand-gold" aria-hidden />
-                  MahaRERA Agent Reg. No. {rera.agentNumber}
+                  Trusted real estate broker / consultant
                 </li>
                 <li className="flex items-center gap-2">
                   <FileSignature className="size-4 text-brand-gold" aria-hidden />
@@ -372,7 +374,7 @@ export default function OberoiSkyCityOwnersPage() {
       {/* ---------- Final CTA ---------- */}
       <section className="relative isolate overflow-hidden py-20 text-white sm:py-28">
         <Image
-          src={`${IMG}/view-road.jpg`}
+          src={`${IMG}/towers-sky.jpg`}
           alt=""
           fill
           sizes="100vw"
@@ -400,7 +402,7 @@ export default function OberoiSkyCityOwnersPage() {
             MahaRERA Agent Registration No. {rera.agentNumber}
           </p>
           <p className="mt-2">
-            {siteConfig.name} is an independent real estate agent. We are not affiliated with, or
+            {siteConfig.name}{" "}is an independent real estate agent. We are not affiliated with, or
             acting for, Oberoi Realty. &quot;Oberoi Sky City&quot; is used only to describe where
             your flat is. Office: {contact.address.full}.
           </p>
@@ -418,17 +420,25 @@ function ServiceCard({
   label,
   points,
   cta,
+  imgClassName = "object-center",
 }: {
   img: string;
   alt: string;
   label: string;
   points: string[];
   cta: string;
+  imgClassName?: string;
 }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-border">
       <div className="relative aspect-[16/9]">
-        <Image src={img} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <Image
+          src={img}
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className={cn("object-cover", imgClassName)}
+        />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-indigo-950/80 to-transparent" />
         <h3 className="absolute bottom-4 left-6 text-2xl font-extrabold text-white">{label}</h3>
       </div>
