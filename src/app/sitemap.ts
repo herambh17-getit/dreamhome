@@ -46,6 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     { url: `${base}/services`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/locations`, changeFrequency: "monthly", priority: 0.8 },
+    // Owner (seller/landlord) landing page; also the ads landing page.
+    { url: `${base}/oberoi-sky-city-owners`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/testimonials`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.7 },

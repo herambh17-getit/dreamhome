@@ -18,15 +18,17 @@ import {
 } from "@/components/ui/accordion";
 import { OwnerFunnel, OwnerFunnelFromUrl } from "@/components/owner-lead-form";
 import { OwnerMobileBar, ScrollToFormButton } from "@/components/owner-page-cta";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /**
- * Landing page for paid ads aimed at owners in Oberoi Sky City. Kept out of
- * search (noindex), the sitemap and the menu: it exists for ad traffic, and
- * the neighbourhood page is the one meant for organic search.
+ * Landing page for owners in Oberoi Sky City who want to sell or rent out.
+ * Serves both paid ads and organic search for owner-intent queries ("sell
+ * flat in Oberoi Sky City", "Oberoi Sky City rent"). The buyer-side
+ * neighbourhood page (/locations/borivali/oberoi-sky-city) covers buyers.
  * Ads can link to ?intent=sell or ?intent=rent to open the form at step 2.
  *
  * Every claim here is a fact about the business (rating, years, MahaRERA,
@@ -34,11 +36,12 @@ import { cn } from "@/lib/utils";
  * owner's own, taken at the project.
  */
 export const metadata = pageMetadata({
-  title: "Oberoi Sky City Owners: Sell or Rent Your Flat",
+  title: "Sell or Rent Your Flat in Oberoi Sky City, Borivali East",
   description:
-    "Own a flat in Oberoi Sky City, Borivali East? Get a no-obligation price or rent estimate from a local real estate agent who knows Oberoi Sky City and Borivali East.",
+    "Own a 3 or 4 BHK in Oberoi Sky City, Borivali East? Get a free, no-obligation resale price or rent estimate from a local broker. Paperwork handled.",
   path: "/oberoi-sky-city-owners",
-  noindex: true,
+  image: "/images/oberoi-sky-city/og.jpg",
+  imageAlt: "Oberoi Sky City towers, Borivali East",
 });
 
 const IMG = "/images/oberoi-sky-city";
@@ -77,7 +80,60 @@ const STEPS = [
   },
 ];
 
+/** What moves the price or rent of a flat within the same project. */
+const PRICE_FACTORS = [
+  {
+    title: "Tower and floor",
+    body: "Higher floors usually command more than lower ones in the same tower, and towers differ in position within the complex.",
+  },
+  {
+    title: "View and direction",
+    body: "An open, unobstructed view and good light are among the biggest differences between two flats of the same size.",
+  },
+  {
+    title: "Size and layout",
+    body: "3 BHK or 4 BHK, carpet area and how usable the layout is. Buyers compare carpet area, not super built-up.",
+  },
+  {
+    title: "Condition and furnishing",
+    body: "Bare, semi-furnished or fully furnished, and how well it has been kept. This matters even more for rentals.",
+  },
+  {
+    title: "Parking",
+    body: "The number and type of car parks allotted to the flat.",
+  },
+  {
+    title: "Paperwork",
+    body: "Clean, ready documents and a society NOC without delays make a flat easier to sell or rent, and at a better price.",
+  },
+];
+
+const SELL_DOCS = [
+  "Registered agreement for sale and its registration receipt",
+  "Share certificate, or allotment letter if the society is not yet formed",
+  "Occupation certificate (OC) for your building",
+  "Latest property tax and maintenance receipts, with no dues",
+  "Home loan statement and lender's letter, if the flat is mortgaged",
+  "Society NOC for the sale",
+];
+
+const RENT_DOCS = [
+  "Proof of ownership (agreement or share certificate)",
+  "Society NOC or intimation for letting out the flat",
+  "Registered leave and licence agreement",
+  "Police verification of the tenant",
+  "Handover inventory of fittings and furniture",
+];
+
 const FAQS = [
+  {
+    q: "How do I sell my flat in Oberoi Sky City?",
+    a: "Start with a realistic price estimate based on comparable flats, not portal asking prices. We then list the flat with proper photographs, screen buyers for financing and intent before they visit, negotiate offers, and coordinate the society NOC, agreement and registration through to completion.",
+  },
+  {
+    q: "How much rent can I get for my Oberoi Sky City flat?",
+    a: "It depends on the tower, floor, view, size (3 or 4 BHK) and furnishing. Fill in the form and we will call you with a rent estimate for your specific flat, based on comparable flats in and around Oberoi Sky City.",
+  },
   {
     q: "Is there any obligation if I ask for an estimate?",
     a: "None. You get the number and our view of the market. Whether you sell, rent or do nothing is entirely your decision.",
@@ -110,6 +166,22 @@ export default function OberoiSkyCityOwnersPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Locations", href: "/locations" },
+          { name: "Borivali", href: "/locations/borivali" },
+          { name: "Sell or rent in Oberoi Sky City", href: "/oberoi-sky-city-owners" },
+        ]}
+      />
+      <FaqJsonLd
+        faqs={FAQS.map((f, i) => ({
+          id: `oberoi-owner-${i}`,
+          question: f.q,
+          answer: f.a,
+          category: "Oberoi Sky City owners",
+        }))}
+      />
       {/* ---------- Hero ---------- */}
       <header className="relative isolate overflow-hidden bg-brand-indigo-950 pb-14 pt-28 text-white sm:pb-20 sm:pt-36">
         <Image
@@ -132,8 +204,8 @@ export default function OberoiSkyCityOwnersPage() {
               For Oberoi Sky City owners · Borivali East
             </p>
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
-              Know what your flat is <span className="text-brand-gold">really worth</span> before
-              you sell or rent.
+              Know what your Oberoi Sky City flat is{" "}
+              <span className="text-brand-gold">really worth</span> before you sell or rent.
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
               Get a no-obligation price or rent estimate from {siteConfig.name}, a real estate
@@ -287,6 +359,48 @@ export default function OberoiSkyCityOwnersPage() {
         </div>
       </section>
 
+      {/* ---------- Owner guide (useful content for search and for owners) ---------- */}
+      <section className="bg-brand-light py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold-600">
+              Owner&apos;s guide
+            </p>
+            <h2 className="mt-3 text-balance text-3xl font-extrabold text-brand-indigo-900 sm:text-4xl">
+              What decides the price of an Oberoi Sky City flat
+            </h2>
+            <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
+              Two flats of the same size in Oberoi Sky City can sell or rent for very different
+              amounts. These are the things that make the difference.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PRICE_FACTORS.map((f) => (
+              <div key={f.title} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-border">
+                <h3 className="text-lg font-bold text-brand-indigo-900">{f.title}</h3>
+                <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
+                  {f.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 grid gap-6 lg:grid-cols-2">
+            <DocList
+              title="Documents to keep ready to sell your flat"
+              items={SELL_DOCS}
+            />
+            <DocList
+              title="Documents to rent out your flat"
+              items={RENT_DOCS}
+            />
+          </div>
+          <div className="mt-10 text-center">
+            <ScrollToFormButton size="xl">Get my free estimate</ScrollToFormButton>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Trust ---------- */}
       <section className="bg-brand-indigo-950 py-20 text-white sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -411,6 +525,22 @@ export default function OberoiSkyCityOwnersPage() {
 
       <OwnerMobileBar />
     </>
+  );
+}
+
+function DocList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-border sm:p-8">
+      <h3 className="text-xl font-bold text-brand-indigo-900">{title}</h3>
+      <ul className="mt-4 space-y-3">
+        {items.map((d) => (
+          <li key={d} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-foreground/85">
+            <FileSignature className="mt-0.5 size-5 shrink-0 text-brand-gold-600" aria-hidden />
+            {d}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

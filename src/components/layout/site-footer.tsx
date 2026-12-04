@@ -149,6 +149,7 @@ export function SiteFooter() {
                   Property in {l.name}
                 </FooterLink>
               ))}
+              <FooterLink href="/oberoi-sky-city-owners">Sell or rent in Oberoi Sky City</FooterLink>
               <FooterLink href="/faq">FAQ</FooterLink>
               <FooterLink href="/sitemap.xml">Sitemap</FooterLink>
             </FooterColumn>
