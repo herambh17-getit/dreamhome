@@ -489,7 +489,7 @@ export default function OberoiSkyCityOwnersPage() {
       {/* ---------- Final CTA ---------- */}
       <section className="relative isolate overflow-hidden py-20 text-white sm:py-28">
         <Image
-          src={`${IMG}/towers-sky.jpg`}
+          src={`${IMG}/towers-trees.jpg`}
           alt=""
           fill
           sizes="100vw"
