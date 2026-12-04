@@ -20,7 +20,8 @@ import { cn } from "@/lib/utils";
 import type { ListingIntent } from "@/lib/types";
 
 /** Formspree endpoint — receives every enquiry and emails it to the business. */
-export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpzpeap";
+/** Our own route, which forwards enquiries to Privyr (see app/api/lead). */
+export const LEAD_ENDPOINT = "/api/lead";
 
 interface EnquiryFormProps {
   /** Identifies which form produced the lead, for CRM routing. */
@@ -85,7 +86,7 @@ export function EnquiryForm({
 
     startTransition(async () => {
       try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
+        const res = await fetch(LEAD_ENDPOINT, {
           method: "POST",
           headers: { Accept: "application/json" },
           body: fd,
@@ -99,10 +100,10 @@ export function EnquiryForm({
           toast.success("Thank you — we'll be in touch shortly.");
         } else {
           const data = (await res.json().catch(() => null)) as {
-            errors?: { message: string }[];
+            error?: string;
           } | null;
           toast.error(
-            data?.errors?.map((x) => x.message).join(" ") ||
+            data?.error ||
               "Something went wrong. Please WhatsApp or call us — we'll pick up.",
           );
         }

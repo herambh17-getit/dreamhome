@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
-import { FORMSPREE_ENDPOINT } from "@/components/enquiry-form";
+import { LEAD_ENDPOINT } from "@/components/enquiry-form";
 import { track } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -123,7 +123,7 @@ export function OwnerFunnel({ initialIntent }: { initialIntent: Intent | null })
 
     startTransition(async () => {
       try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
+        const res = await fetch(LEAD_ENDPOINT, {
           method: "POST",
           headers: { Accept: "application/json" },
           body: fd,
