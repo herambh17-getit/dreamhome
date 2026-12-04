@@ -4,7 +4,6 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
 import {
   GA_ID,
   GOOGLE_ADS_ID,
@@ -152,24 +151,34 @@ export function Analytics() {
       )}
 
       {consent === "unset" && (
+        // Slim bar along the bottom edge: still a real choice (nothing loads
+        // until Accept), but it doesn't cover the page on phones.
         <div
           role="region"
           aria-label="Cookie choice"
-          className="fixed bottom-24 left-4 right-4 z-50 rounded-2xl border border-border bg-card p-5 shadow-xl sm:bottom-4 sm:right-auto sm:max-w-sm"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur"
         >
-          <p className="text-sm leading-relaxed text-foreground/85">
-            May we use cookies from Google and Meta to measure visits and
-            enquiries, and to show our ads to people who have visited this
-            site?{" "}
-            <Link href="/privacy" className="underline underline-offset-4">
-              Privacy policy
-            </Link>
-          </p>
-          <div className="mt-4 flex gap-3">
-            <Button onClick={() => choose("granted")}>Accept</Button>
-            <Button variant="outline" onClick={() => choose("denied")}>
+          <div className="mx-auto flex max-w-7xl items-center gap-3">
+            <p className="flex-1 text-[0.72rem] leading-snug text-foreground/75 sm:text-xs">
+              Google and Meta cookies help us measure enquiries and show our ads.{" "}
+              <Link href="/privacy" className="underline underline-offset-2">
+                Privacy
+              </Link>
+            </p>
+            <button
+              type="button"
+              onClick={() => choose("denied")}
+              className="shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold text-foreground/70 hover:text-foreground"
+            >
               Decline
-            </Button>
+            </button>
+            <button
+              type="button"
+              onClick={() => choose("granted")}
+              className="shrink-0 rounded-full bg-brand-indigo-900 px-4 py-1.5 text-xs font-semibold text-white hover:bg-brand-indigo-950"
+            >
+              Accept
+            </button>
           </div>
         </div>
       )}
