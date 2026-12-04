@@ -26,7 +26,8 @@ export function WhatsAppFab() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (pathname.startsWith("/admin")) return null;
+  // The owner landing page has its own sticky call/WhatsApp bar.
+  if (pathname.startsWith("/admin") || pathname.startsWith("/oberoi-sky-city-owners")) return null;
 
   return (
     <AnimatePresence>
