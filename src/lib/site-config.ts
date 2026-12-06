@@ -50,7 +50,7 @@ export const siteConfig = {
     /** Second line, shown beside the main number. */
     secondaryPhone: "+91 93217 45351",
     secondaryPhoneHref: "+919321745351",
-    email: "dreamproperties147@gmail.com",
+    email: "dreamhomeproperties147@gmail.com",
     address: {
       street:
         "Shop No. 6, B Wing, Thakkar Apartment, Ashokvan, Near Universal High School, Sant Gadge Maharaj Marg (Shiv Vallabh Road)",
