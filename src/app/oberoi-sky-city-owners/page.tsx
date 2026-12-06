@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
  * owner's own, taken at the project.
  */
 export const metadata = pageMetadata({
-  title: "Sell or Rent Your Flat in Oberoi Sky City, Borivali East",
+  title: "Real Estate Agent in Oberoi Sky City | Sell or Rent Flat",
   description:
     "Own a 3 or 4 BHK in Oberoi Sky City, Borivali East? Get a free, no-obligation resale price or rent estimate from a local broker. Paperwork handled.",
   path: "/oberoi-sky-city-owners",
@@ -223,7 +223,7 @@ export default function OberoiSkyCityOwnersPage() {
               For Oberoi Sky City owners · Borivali East
             </p>
             <h1 className="mt-5 text-balance text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
-              Know what your Oberoi Sky City flat is{" "}
+              Oberoi Sky City real estate agent: know what your flat is{" "}
               <span className="text-brand-gold">really worth</span> before you sell or rent.
             </h1>
             <p className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">
