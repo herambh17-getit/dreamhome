@@ -96,7 +96,7 @@ export function SiteFooter() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1da851] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0B7A6E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#086356] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <WhatsAppIcon className="size-4" aria-hidden />
               Chat on WhatsApp
@@ -169,7 +169,7 @@ export function SiteFooter() {
                 href={siteConfig.rera.portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-gold underline-offset-2 hover:underline"
+                className="text-brand-gold underline underline-offset-2 hover:no-underline"
               >
                 {siteConfig.rera.agentNumber}
               </a>

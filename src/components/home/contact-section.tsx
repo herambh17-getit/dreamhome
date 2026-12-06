@@ -34,7 +34,7 @@ export function ContactSection() {
             time to move at all.
           </p>
 
-          <dl className="mt-8 space-y-5">
+          <ul className="mt-8 space-y-5">
             <ContactRow icon={Phone} label="Phone">
               <a
                 href={`tel:${contact.phoneHref}`}
@@ -83,13 +83,13 @@ export function ContactSection() {
                 </a>
               </ContactRow>
             )}
-          </dl>
+          </ul>
 
           <a
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1da851] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#0B7A6E] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#086356] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B7A6E]"
           >
             <WhatsAppIcon className="size-5" aria-hidden />
             Chat on WhatsApp instead
@@ -133,16 +133,16 @@ function ContactRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-4">
+    <li className="flex items-start gap-4">
       <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-indigo-50 text-primary">
         <Icon className="size-4.5" strokeWidth={2} aria-hidden />
       </span>
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {label}
-        </dt>
-        <dd className="mt-0.5">{children}</dd>
+        </p>
+        <div className="mt-0.5">{children}</div>
       </div>
-    </div>
+    </li>
   );
 }

@@ -54,7 +54,7 @@ export async function GoogleBusinessCard({ className }: { className?: string }) 
             <span className="text-lg font-bold text-brand-indigo-900">
               {rating.toFixed(1)}
             </span>
-            <div className="flex" aria-label={`${rating} out of 5 stars`}>
+            <div role="img" className="flex" aria-label={`${rating} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}

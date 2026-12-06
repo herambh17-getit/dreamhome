@@ -39,7 +39,7 @@ export function ReviewsSection({ testimonials }: { testimonials: Testimonial[] }
         {testimonials.map((t) => (
           <RevealItem key={t.id} className="h-full">
             <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
-              <div className="flex" aria-label={`${t.rating} out of 5 stars`}>
+              <div role="img" className="flex" aria-label={`${t.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}

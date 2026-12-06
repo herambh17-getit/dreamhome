@@ -184,7 +184,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
                 href={whatsappLink(enquiry)}
                 external
                 size="lg"
-                className="mt-5 w-full bg-[#25D366] text-white hover:bg-[#1da851]"
+                className="mt-5 w-full bg-[#0B7A6E] text-white hover:bg-[#086356]"
               >
                 <WhatsAppIcon className="size-4" aria-hidden />
                 Ask on WhatsApp

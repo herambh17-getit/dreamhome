@@ -125,7 +125,7 @@ export function SiteHeader() {
             href={whatsappLink()}
             external
             size="lg"
-            className="hidden bg-[#25D366] text-white hover:bg-[#1da851] sm:inline-flex"
+            className="hidden bg-[#0B7A6E] text-white hover:bg-[#086356] sm:inline-flex"
           >
             <WhatsAppIcon className="size-4" aria-hidden />
             WhatsApp
@@ -201,7 +201,7 @@ export function SiteHeader() {
                   href={whatsappLink()}
                   external
                   size="lg"
-                  className="w-full bg-[#25D366] text-white hover:bg-[#1da851]"
+                  className="w-full bg-[#0B7A6E] text-white hover:bg-[#086356]"
                 >
                   <WhatsAppIcon className="size-4" aria-hidden />
                   Chat on WhatsApp

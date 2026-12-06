@@ -114,7 +114,7 @@ function NoListingsState() {
           )}
           external
           size="lg"
-          className="bg-[#25D366] text-white hover:bg-[#1da851]"
+          className="bg-[#0B7A6E] text-white hover:bg-[#086356]"
         >
           <WhatsAppIcon className="size-4" aria-hidden />
           WhatsApp us

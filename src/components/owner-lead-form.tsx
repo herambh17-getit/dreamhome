@@ -156,7 +156,7 @@ export function OwnerFunnel({ initialIntent }: { initialIntent: Intent | null })
           href={whatsappLink(OWNER_WHATSAPP_TEXT[whatsappIntent])}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1da851]"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#0B7A6E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#086356]"
         >
           <WhatsAppIcon className="size-4" aria-hidden />
           WhatsApp us now
@@ -301,7 +301,7 @@ export function OwnerFunnel({ initialIntent }: { initialIntent: Intent | null })
           href={whatsappLink(OWNER_WHATSAPP_TEXT[whatsappIntent])}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-[#128C7E] hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold text-[#0B7A6E] hover:underline"
         >
           <WhatsAppIcon className="size-4" aria-hidden /> WhatsApp us
         </a>

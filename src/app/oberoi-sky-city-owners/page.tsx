@@ -461,7 +461,7 @@ export default function OberoiSkyCityOwnersPage() {
             <div className="grid gap-5 sm:grid-cols-2">
               {quotes.map((t) => (
                 <figure key={t.id} className="flex flex-col rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10">
-                  <span className="flex text-brand-gold" aria-label={`${t.rating} out of 5`}>
+                  <span role="img" className="flex text-brand-gold" aria-label={`${t.rating} out of 5`}>
                     {Array.from({ length: t.rating }).map((_, i) => (
                       <Star key={i} className="size-4 fill-current" aria-hidden />
                     ))}
