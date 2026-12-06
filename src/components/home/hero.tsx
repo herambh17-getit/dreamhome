@@ -81,9 +81,9 @@ export function Hero({ locations }: { locations: Location[] }) {
             transition={{ duration: 0.7, ease: EASE, delay: 0.08 }}
             className="mt-6 text-balance text-4xl leading-[1.05] text-white sm:text-6xl lg:text-7xl"
           >
-            Building trust.
+            Real estate agent in
             <br />
-            <span className="text-brand-gold">Finding homes.</span>
+            <span className="text-brand-gold">Borivali East, Mumbai</span>
           </motion.h1>
 
           <motion.p
@@ -92,9 +92,8 @@ export function Hero({ locations }: { locations: Location[] }) {
             transition={{ duration: 0.7, ease: EASE, delay: 0.16 }}
             className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg"
           >
-            A real estate agent in Borivali East with a consulting approach,
-            guiding buyers, sellers and investors across Mumbai&apos;s western
-            suburbs. We show you
+            Building trust, finding homes. A consulting approach for buyers,
+            sellers and investors across Mumbai&apos;s western suburbs. We show you
             everything relevant, explain the trade-offs honestly, and leave the
             decision where it belongs — with you.
           </motion.p>
