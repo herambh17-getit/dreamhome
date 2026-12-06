@@ -253,7 +253,9 @@ Priced right, you sell to a buyer who was ready. Priced high, you sell later, to
 
 We will tell you what the market will actually pay. Sometimes that is more than you expected. Often it is less. We would rather have the awkward conversation at the start than watch your flat sit for eight months.
 
-You decide the price. That is genuinely your call. But you should decide it with a real number in front of you.`,
+You decide the price. That is genuinely your call. But you should decide it with a real number in front of you.
+
+Own a flat in Oberoi Sky City? See our [guide to selling or renting there](/blog/how-to-sell-or-rent-your-flat-in-oberoi-sky-city), or [get a free estimate](/oberoi-sky-city-owners).`,
   },
   {
     id: "post-006",
@@ -1005,6 +1007,72 @@ Ask how easy it would be to sell. Smaller, well-located units in good buildings 
 ## Our honest take
 
 Commercial property can be a good investment, but the margin for error is smaller and vacant months cost more. Run the numbers on realistic rent and realistic vacancy, not the best case. Our [investment advisory](/services/investment-advisory) service does exactly that before you commit.`,
+  },
+  {
+    id: "post-019",
+    slug: "how-to-sell-or-rent-your-flat-in-oberoi-sky-city",
+    title: "How to sell or rent your flat in Oberoi Sky City, Borivali East",
+    excerpt:
+      "A practical owner's guide: what decides your price or rent, which documents to keep ready, and the steps from first estimate to handover.",
+    category: "Selling",
+    author: "Dream Home Properties",
+    publishedAt: "2026-12-06",
+    readingMinutes: 5,
+    image: "/images/oberoi-sky-city/og.jpg",
+    tags: ["Selling", "Renting", "Oberoi Sky City", "Borivali East"],
+    featured: false,
+    content: `If you own a flat in Oberoi Sky City and are thinking of selling or renting it out, the best first step is not a listing. It is a realistic number. This guide covers how to get one, what to prepare, and how the process runs.
+
+## What decides the price of an Oberoi Sky City flat?
+
+Two flats of the same size in the same project can sell or rent for noticeably different amounts. The things that matter most:
+
+- **Tower and floor.** Higher floors usually command more than lower ones, and towers differ in their position within the complex.
+- **View and direction.** An open, unobstructed view and good light are among the biggest differences between two flats of the same size.
+- **Size and layout.** 3 BHK or 4 BHK, the carpet area, and how usable the layout is. Buyers compare carpet area, not super built-up area.
+- **Condition and furnishing.** Bare, semi-furnished or fully furnished, and how well the flat has been kept. This matters even more for rentals.
+- **Parking.** The number and type of car parks allotted to the flat.
+- **Paperwork.** Clean documents and a society NOC without delays make a flat easier to sell or rent.
+
+## Why asking prices are not the real price
+
+Property portals show what owners are asking. They do not show what flats actually sold for. The reliable reference is registered sale transactions and genuinely comparable flats, which is how we work out an estimate. Our article on [how we price your property when you sell](/blog/how-we-price-your-property-when-you-sell) explains the method, and why overpricing at the start usually costs you money.
+
+## Documents to keep ready if you are selling
+
+- The registered agreement for sale and its registration receipt
+- Share certificate, or allotment letter if the society is not yet formed
+- The occupation certificate (OC) for your building
+- Latest property tax and maintenance receipts, with no dues
+- Home loan statement and the lender's letter, if the flat is mortgaged
+- Society NOC for the sale
+
+Our guide to the [resale and society transfer process](/blog/resale-flat-society-transfer-process-mumbai) covers the transfer side in more detail.
+
+## Documents to rent out your flat
+
+- Proof of ownership (agreement or share certificate)
+- Society NOC or intimation for letting out the flat
+- A registered leave and licence agreement
+- Police verification of the tenant
+- A handover inventory of fittings and furniture
+
+See our [leave and licence agreement guide](/blog/leave-and-licence-agreement-mumbai-guide) for what the agreement should cover.
+
+## How the process runs
+
+1. **Estimate.** You tell us whether you want to sell or rent, the flat size and your timeline. We give you a price or rent estimate based on comparable flats.
+2. **Decision.** No obligation. If you go ahead, brokerage is agreed in writing before any token is paid.
+3. **Marketing and screening.** Proper photographs, a listing, and screened enquiries, so you meet serious buyers or tenants only.
+4. **Paperwork.** Offers, negotiation, society NOC, agreement and registration for a sale; leave and licence agreement, onsite registration, police verification and inventory for a rental.
+
+## Ready for an estimate?
+
+Tell us about your flat and we will call you back with a price or rent estimate. It is free, with no obligation, and your tower and flat number are optional.
+
+[Get a free estimate for your Oberoi Sky City flat](/oberoi-sky-city-owners)
+
+*Dream Home Properties is an independent real estate agent, not affiliated with Oberoi Realty. "Oberoi Sky City" is used only to describe where your flat is.*`,
   },
 ];
 

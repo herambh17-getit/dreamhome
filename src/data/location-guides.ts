@@ -52,6 +52,11 @@ export const locationGuides: Record<string, LocationGuide> = {
             href: "/locations/borivali/ashokvan",
           },
           {
+            name: "Oberoi Sky City",
+            note: "A large residential project in Borivali East. Owners can get a free price or rent estimate.",
+            href: "/oberoi-sky-city-owners",
+          },
+          {
             name: "Devipada & Magathane",
             note: "Along the Western Express Highway, served by Metro Line 7.",
           },
