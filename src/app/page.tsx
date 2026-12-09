@@ -26,7 +26,7 @@ import { siteConfig } from "@/lib/site-config";
 const HOME_FAQ_IDS = ["faq-001", "faq-002", "faq-004", "faq-003", "faq-008"];
 
 export const metadata = pageMetadata({
-  title: `Real Estate Agent in Borivali East | ${siteConfig.name}`,
+  title: `Real Estate Agent in Borivali East | Resale & Rent | ${siteConfig.name}`,
   description: siteConfig.shortDescription,
   path: "/",
 });
