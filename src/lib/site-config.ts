@@ -79,8 +79,8 @@ export const siteConfig = {
    * Find it at developers.google.com/maps/documentation/places/web-service/place-id
    */
   google: {
-    rating: 4.8,
-    reviewCount: 43,
+    rating: 4.9,
+    reviewCount: 48,
     profileUrl: "https://share.google/zCtJJkIpltB7TBwlZ",
     reviewUrl: "https://g.page/r/CXfVb9UYAmh2EAE/review",
     placeId: "ChIJg8DRKQux5zsRd9Vv1RgCaHY",
